@@ -110,14 +110,14 @@ export default async function LandingPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="py-16 sm:py-24 lg:py-28">
-          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
-                <div className="mb-6 inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--primary)] shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <section className="py-12 sm:py-20 lg:py-28">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="min-w-0 lg:col-span-6">
+                <div className="mb-5 inline-flex max-w-full items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[var(--primary)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:mb-6 sm:px-3.5 sm:text-[11px] sm:tracking-[0.1em]">
                   01 / BUILT FOR PAKISTANI COMPUTING STUDENTS
                 </div>
-                <h1 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--text)] sm:text-5xl lg:text-[3.5rem]">
+                <h1 className="font-heading text-[clamp(2rem,7vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--text)]">
                   Your Path to Skills
                   <span className="block text-[var(--primary)]">
                     and Success.
@@ -178,7 +178,7 @@ export default async function LandingPage() {
               </div>
 
               {/* Right Dark Field Guide Showcase Card */}
-              <div className="lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] p-6 text-[#E2E8F0] shadow-[0_24px_60px_-24px_rgba(15,23,42,0.5)] ring-1 ring-inset ring-white/10 dark:border-[var(--border)] dark:bg-[#111827] sm:p-7">
                   {/* Card Top Bar */}
                   <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em]">
@@ -534,7 +534,7 @@ export default async function LandingPage() {
 
             {/* Part A & 10 Common Core Courses */}
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-5">
+              <div className="min-w-0 lg:col-span-5">
                 <span className="inline-flex items-center rounded-full bg-[var(--primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
                   Part A &mdash; Multiple Choice Questions
                 </span>
@@ -580,9 +580,9 @@ export default async function LandingPage() {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_10px_30px_-16px_rgba(15,23,42,0.1)] sm:p-7 lg:col-span-7">
+              <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_10px_30px_-16px_rgba(15,23,42,0.1)] sm:p-7 lg:col-span-7">
                 <div className="flex items-center gap-3 border-b border-[var(--border)] pb-4">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]">
                     <Layers className="h-[18px] w-[18px]" />
                   </div>
                   <h4 className="font-heading text-base font-bold tracking-tight text-[var(--text)]">
@@ -593,12 +593,12 @@ export default async function LandingPage() {
                   {COMMON_CORE_COURSES.map((course, idx) => (
                     <div
                       key={course}
-                      className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 px-3.5 py-2.5 text-sm font-medium text-[var(--text)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:bg-[var(--surface)] hover:shadow-[0_4px_12px_-6px_rgba(15,23,42,0.1)]"
+                      className="group flex min-w-0 items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 px-3.5 py-2.5 text-sm font-medium text-[var(--text)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:bg-[var(--surface)] hover:shadow-[0_4px_12px_-6px_rgba(15,23,42,0.1)]"
                     >
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-[11px] font-bold tabular-nums text-[var(--primary)] transition-colors duration-150 group-hover:border-transparent group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="truncate">{course}</span>
+                      <span className="min-w-0 truncate">{course}</span>
                     </div>
                   ))}
                 </div>
@@ -617,9 +617,9 @@ export default async function LandingPage() {
 
             {/* Part B Prompt Writing */}
             <div className="grid items-start gap-10 pt-2 lg:grid-cols-12 lg:gap-12">
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_10px_30px_-16px_rgba(15,23,42,0.1)] sm:p-7 lg:col-span-6">
+              <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_10px_30px_-16px_rgba(15,23,42,0.1)] sm:p-7 lg:col-span-6">
                 <div className="flex items-center gap-3 pb-4">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
                     <Award className="h-[18px] w-[18px]" />
                   </div>
                   <h4 className="font-heading text-base font-bold tracking-tight text-[var(--text)]">
@@ -627,7 +627,7 @@ export default async function LandingPage() {
                   </h4>
                 </div>
 
-                <div className="overflow-hidden rounded-xl border border-[var(--border)]">
+                <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-[var(--surface-subtle)]/75 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       <tr>
@@ -664,7 +664,7 @@ export default async function LandingPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
                   Part B &mdash; Prompt Writing
                 </span>

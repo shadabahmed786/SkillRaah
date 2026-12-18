@@ -74,7 +74,7 @@ export function InteractiveProgrammes({
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {PROGRAMMES.map((prog) => {
           const isActive = selected.code === prog.code;
           return (

@@ -30,6 +30,7 @@ import {
 import { cn } from '@/lib/utils';
 import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 import { SkillRaahLogo } from '@/components/brand/skillraah-logo';
+import { PublicFooter } from '@/components/layout/public-footer';
 
 interface AdminShellProps {
   children: React.ReactNode;
@@ -108,11 +109,19 @@ export function AdminShell({
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [mobileOpen]);
 
   function canSee(scope: RoleScope) {
@@ -233,29 +242,31 @@ export function AdminShell({
 
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6">
-          <div className="flex items-center gap-2.5 lg:hidden">
+        <header className="flex h-16 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2 lg:hidden">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open admin menu"
-              className="rounded-lg border border-[var(--border)] p-2 text-[var(--text)]"
+              className="shrink-0 rounded-lg border border-[var(--border)] p-2 text-[var(--text)]"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <SkillRaahLogo size="sm" subtitle={roleSubtitle} />
+            <div className="min-w-0 [&_p]:hidden sm:[&_p]:block">
+              <SkillRaahLogo size="sm" subtitle={roleSubtitle} />
+            </div>
           </div>
 
           <div className="hidden text-xs font-medium text-[var(--muted)] lg:block">
             {roleSubtitle}
           </div>
 
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
             <ThemeSwitcher compact className="sm:hidden" />
             <ThemeSwitcher className="hidden sm:inline-flex" />
             <Link
               href="/dashboard"
-              className="text-xs font-medium text-[var(--primary)] hover:underline lg:hidden"
+              className="hidden text-xs font-medium text-[var(--primary)] hover:underline sm:inline-block lg:hidden"
             >
               Student Portal
             </Link>
@@ -283,6 +294,16 @@ export function AdminShell({
                 </button>
               </div>
               {renderNav(() => setMobileOpen(false), false)}
+              <div className="border-t border-[var(--border)] p-3">
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-subtle)]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                  Return to Student Portal
+                </Link>
+              </div>
             </div>
           </div>
         )}
@@ -290,6 +311,7 @@ export function AdminShell({
         <main className="flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8">
           {children}
         </main>
+        <PublicFooter />
       </div>
     </div>
   );

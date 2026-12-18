@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button';
 import { NotificationBellLink } from '@/components/layout/notification-bell';
 import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 import { SkillRaahLogo } from '@/components/brand/skillraah-logo';
+import { PublicFooter } from '@/components/layout/public-footer';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -61,11 +62,19 @@ export function AppShell({
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [mobileOpen]);
 
   return (
@@ -152,11 +161,11 @@ export function AppShell({
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Header */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-4 lg:hidden">
-          <Link href="/dashboard" aria-label="SkillRaah Dashboard">
+        <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4 lg:hidden">
+          <Link href="/dashboard" aria-label="SkillRaah Dashboard" className="min-w-0 shrink-0">
             <SkillRaahLogo size="sm" />
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeSwitcher compact />
             <Button
               variant="ghost"
@@ -170,54 +179,69 @@ export function AppShell({
           </div>
         </header>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer Overlay (does not shift page content) */}
         {mobileOpen && (
-          <div className="border-b border-[var(--border)] bg-[var(--surface)] p-3 lg:hidden">
-            <nav className="grid grid-cols-2 gap-1.5">
-              {STUDENT_NAV.map((item) => {
-                const Icon = item.icon;
-                const active =
-                  item.href === '/dashboard'
-                    ? pathname === '/dashboard'
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
-                return (
+          <div className="lg:hidden">
+            <div
+              className="fixed inset-0 top-14 z-40 bg-black/40 backdrop-blur-[1px]"
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+            />
+            <div
+              role="dialog"
+              aria-label="Student navigation menu"
+              className="fixed inset-x-0 top-14 z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-[var(--border)] bg-[var(--surface)] p-3 shadow-xl"
+            >
+              <nav className="grid grid-cols-1 gap-1.5 min-[400px]:grid-cols-2">
+                {STUDENT_NAV.map((item) => {
+                  const Icon = item.icon;
+                  const active =
+                    item.href === '/dashboard'
+                      ? pathname === '/dashboard'
+                      : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        'flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium',
+                        active
+                          ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
+                          : 'text-[var(--muted)] hover:bg-[var(--surface-subtle)]'
+                      )}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </Link>
+                  );
+                })}
+                <div onClick={() => setMobileOpen(false)}>
+                  <NotificationBellLink active={pathname.startsWith('/dashboard/notifications')} />
+                </div>
+                {isAdminOrReviewer && (
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    href="/admin"
                     onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium',
-                      active
-                        ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
-                        : 'text-[var(--muted)] hover:bg-[var(--surface-subtle)]'
-                    )}
+                    className="flex items-center gap-2.5 rounded-lg bg-[var(--primary)] px-3 py-2.5 text-sm font-medium text-[var(--on-primary)]"
                   >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span className="truncate">{item.label}</span>
+                    <ShieldCheck className="h-4 w-4 shrink-0" />
+                    Admin CMS
                   </Link>
-                );
-              })}
-              {isAdminOrReviewer && (
-                <Link
-                  href="/admin"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-medium text-[var(--on-primary)]"
-                >
-                  <ShieldCheck className="h-4 w-4 shrink-0" />
-                  Admin CMS
-                </Link>
-              )}
-            </nav>
-            <form action="/api/auth/logout" method="POST" className="mt-3">
-              <Button type="submit" variant="outline" size="sm" className="w-full">
-                <LogOut className="h-4 w-4" />
-                Sign Out
-              </Button>
-            </form>
+                )}
+              </nav>
+              <form action="/api/auth/logout" method="POST" className="mt-3">
+                <Button type="submit" variant="outline" size="sm" className="w-full">
+                  <LogOut className="h-4 w-4" />
+                  Sign Out
+                </Button>
+              </form>
+            </div>
           </div>
         )}
 
         <main className="flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8">{children}</main>
+        <PublicFooter />
       </div>
     </div>
   );

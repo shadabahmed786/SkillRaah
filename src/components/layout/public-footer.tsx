@@ -65,19 +65,19 @@ export function PublicFooter() {
               </h4>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <a href="#about" className="transition-colors hover:text-white">
+                  <Link href="/#about" className="transition-colors hover:text-white">
                     About SkillRaah
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#programmes" className="transition-colors hover:text-white">
+                  <Link href="/#programmes" className="transition-colors hover:text-white">
                     Supported Programmes
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#faq" className="transition-colors hover:text-white">
+                  <Link href="/#faq" className="transition-colors hover:text-white">
                     FAQ
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <Link href="/register" className="transition-colors hover:text-white">

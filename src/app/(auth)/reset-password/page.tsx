@@ -33,6 +33,9 @@ import {
 function ResetPasswordContent() {
   const searchParams = useSearchParams();
   const urlError = searchParams.get('error');
+  const code = searchParams.get('code');
+  const tokenHash = searchParams.get('token_hash');
+  const typeParam = searchParams.get('type');
 
   const [sessionStatus, setSessionStatus] = useState<
     'verifying' | 'valid' | 'invalid'
@@ -60,7 +63,36 @@ function ResetPasswordContent() {
 
     async function verifyRecoverySession() {
       try {
-        // Server-verified user check (never trusts URL parameters alone)
+        // 1. Exchange PKCE code if redirected directly to /reset-password?code=...
+        if (code) {
+          const { error: exchangeError } =
+            await supabase.auth.exchangeCodeForSession(code);
+          if (!mounted) return;
+          if (exchangeError) {
+            setSessionStatus('invalid');
+            return;
+          }
+          // Clean sensitive code parameter from URL without reloading
+          if (typeof window !== 'undefined') {
+            window.history.replaceState({}, '', '/reset-password');
+          }
+        } else if (tokenHash && typeParam === 'recovery') {
+          // 2. Verify token_hash if email template links directly with token_hash
+          const { error: otpError } = await supabase.auth.verifyOtp({
+            type: 'recovery',
+            token_hash: tokenHash,
+          });
+          if (!mounted) return;
+          if (otpError) {
+            setSessionStatus('invalid');
+            return;
+          }
+          if (typeof window !== 'undefined') {
+            window.history.replaceState({}, '', '/reset-password');
+          }
+        }
+
+        // 3. Server-verified user check (never trusts URL parameters alone)
         const { data, error: userError } = await supabase.auth.getUser();
         if (!mounted) return;
         if (!userError && data.user) {
@@ -89,7 +121,7 @@ function ResetPasswordContent() {
       mounted = false;
       subscription.unsubscribe();
     };
-  }, [urlError]);
+  }, [urlError, code, tokenHash, typeParam]);
 
   const passwordsMatch =
     confirmPassword.length > 0 && password === confirmPassword;
