@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Mail } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { getAuthCallbackUrl } from '@/lib/auth/redirect';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,6 +17,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+
+const GENERIC_SUCCESS_MESSAGE =
+  "If an account exists with this email address, you'll receive a password reset link shortly. Please check your inbox.";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -45,24 +49,26 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     try {
       const supabase = createClient();
-      const origin =
-        typeof window !== 'undefined'
-          ? window.location.origin
-          : process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
+      const redirectTo = getAuthCallbackUrl('/reset-password');
 
       const { error: resetError } = await supabase.auth.resetPasswordForEmail(
         trimmed,
-        {
-          redirectTo: `${origin}/auth/callback?next=/reset-password`,
-        }
+        { redirectTo }
       );
 
       if (resetError) {
-        setError(resetError.message);
+        const msg = resetError.message.toLowerCase();
+        if (msg.includes('rate limit') || msg.includes('too many') || msg.includes('seconds')) {
+          setError(
+            'Too many reset requests. Please wait a minute before trying again.'
+          );
+        } else {
+          // Never reveal whether an email address is registered
+          setSuccess(GENERIC_SUCCESS_MESSAGE);
+          setCooldown(60);
+        }
       } else {
-        setSuccess(
-          'If an account exists for that email, a password reset link has been sent. Please check your inbox and spam folder.'
-        );
+        setSuccess(GENERIC_SUCCESS_MESSAGE);
         setCooldown(60);
       }
     } catch {
@@ -73,14 +79,19 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <Card className="shadow-md">
-      <CardHeader className="space-y-3">
+    <Card className="rounded-2xl border-[var(--border)] shadow-[0_12px_36px_-18px_rgba(15,23,42,0.16)]">
+      <CardHeader className="space-y-4">
         <div>
           <AuthBackButton label="Back to Sign In" fallbackHref="/login" />
         </div>
-        <div>
-          <CardTitle className="text-2xl">Reset your password</CardTitle>
-          <CardDescription className="mt-1">
+        <div className="space-y-1.5">
+          <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]">
+            <Mail className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <CardTitle className="font-heading text-2xl font-bold tracking-tight">
+            Reset your password
+          </CardTitle>
+          <CardDescription className="text-sm leading-relaxed">
             Enter your registered email address and we will send a secure recovery link.
           </CardDescription>
         </div>
@@ -103,7 +114,10 @@ export default function ForgotPasswordPage() {
 
           <div className="space-y-1.5">
             <Label htmlFor="email">
-              Email address <span className="text-[var(--error)]" aria-hidden="true">*</span>
+              Email address{' '}
+              <span className="text-[var(--error)]" aria-hidden="true">
+                *
+              </span>
             </Label>
             <Input
               id="email"
@@ -112,7 +126,12 @@ export default function ForgotPasswordPage() {
               autoComplete="email"
               placeholder="student@university.edu.pk"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error) setError(null);
+              }}
+              disabled={loading}
+              className="h-11 rounded-xl"
             />
           </div>
         </CardContent>
@@ -120,7 +139,7 @@ export default function ForgotPasswordPage() {
         <CardFooter className="flex flex-col gap-3">
           <Button
             type="submit"
-            className="w-full"
+            className="h-11 w-full rounded-full font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.2)] transition-all hover:shadow-[0_6px_16px_rgba(37,99,235,0.26)]"
             disabled={loading || cooldown > 0}
           >
             {loading ? (

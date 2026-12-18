@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { AlertCircle, CheckCircle2, Loader2, MailCheck } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { getAuthCallbackUrl } from '@/lib/auth/redirect';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -52,16 +53,12 @@ function VerifyEmailContent() {
     setFeedback(null);
     try {
       const supabase = createClient();
-      const origin =
-        typeof window !== 'undefined'
-          ? window.location.origin
-          : process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
 
       const { error } = await supabase.auth.resend({
         type: 'signup',
         email: trimmed,
         options: {
-          emailRedirectTo: `${origin}/auth/callback?next=/verify-email?status=success`,
+          emailRedirectTo: getAuthCallbackUrl('/verify-email?status=success'),
         },
       });
 

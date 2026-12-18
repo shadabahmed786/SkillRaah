@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { getAuthCallbackUrl } from '@/lib/auth/redirect';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
@@ -116,16 +117,12 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const supabase = createClient();
-      const origin =
-        typeof window !== 'undefined'
-          ? window.location.origin
-          : process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
 
       const { error: signUpError } = await supabase.auth.signUp({
         email: trimmedEmail,
         password,
         options: {
-          emailRedirectTo: `${origin}/auth/callback?next=/verify-email?status=success`,
+          emailRedirectTo: getAuthCallbackUrl('/verify-email?status=success'),
           data: {
             full_name: trimmedName,
             programme_id: programmeId || null,
