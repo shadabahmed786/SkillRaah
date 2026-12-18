@@ -102,14 +102,14 @@ export function FooterFeedbackForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-[#26334D] bg-[#131C31] p-5 text-[#E2E8F0]">
+    <div className="rounded-2xl border border-white/10 bg-[#111827]/90 p-5 text-[#E2E8F0] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-white/[0.06] sm:p-6">
       <div className="flex items-center gap-2">
-        <MessageSquarePlus className="h-4 w-4 text-white" />
-        <h4 className="text-sm font-bold text-white">
+        <MessageSquarePlus className="h-4 w-4 text-[#60A5FA]" />
+        <h4 className="text-sm font-semibold tracking-tight text-white">
           Reviews, Suggestions &amp; Feedback
         </h4>
       </div>
-      <p className="mt-1 text-xs text-[#94A3B8]">
+      <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
         Help us improve SkillRaah for every student in Pakistan.
       </p>
 
@@ -127,17 +127,17 @@ export function FooterFeedbackForm() {
             size="sm"
             variant="outline"
             onClick={() => setSuccess(null)}
-            className="border-[#26334D] bg-[#0B1120] text-white hover:bg-[#1E293B]"
+            className="rounded-full border-white/15 bg-[#090E1A] text-white hover:bg-white/10"
           >
             Send another submission
           </Button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-3.5 space-y-3" noValidate>
+        <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
           <div
             role="radiogroup"
             aria-label="Submission type"
-            className="grid grid-cols-3 gap-1.5"
+            className="grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#090E1A] p-1"
           >
             {CATEGORIES.map((item) => {
               const selected = category === item.value;
@@ -149,10 +149,10 @@ export function FooterFeedbackForm() {
                   aria-checked={selected}
                   onClick={() => setCategory(item.value)}
                   className={cn(
-                    'rounded-lg border px-2 py-1.5 text-xs font-semibold transition-colors',
+                    'rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]',
                     selected
-                      ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0B1120]'
-                      : 'border-[#26334D] bg-[#0B1120] text-[#CBD5E1] hover:border-[#60A5FA]/60 hover:text-white'
+                      ? 'bg-[#FFFFFF] text-[#090E1A]'
+                      : 'text-[#94A3B8] hover:text-white'
                   )}
                 >
                   {item.label}
@@ -161,8 +161,8 @@ export function FooterFeedbackForm() {
             })}
           </div>
 
-          <div className="space-y-1">
-            <Label htmlFor="footer-feedback-email" className="text-xs text-[#E2E8F0]">
+          <div className="space-y-1.5">
+            <Label htmlFor="footer-feedback-email" className="text-xs font-medium text-[#CBD5E1]">
               Email <span className="text-[#F87171]">*</span>
             </Label>
             <Input
@@ -174,18 +174,18 @@ export function FooterFeedbackForm() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="student@university.edu.pk"
               disabled={submitting}
-              className="h-9 border-[#26334D] bg-[#0B1120] text-xs text-white placeholder:text-[#64748B]"
+              className="h-9 rounded-lg border-white/10 bg-[#090E1A] text-xs text-white placeholder:text-[#64748B] focus-visible:ring-[#60A5FA]"
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <Label htmlFor="footer-feedback-message" className="text-xs text-[#E2E8F0]">
+              <Label htmlFor="footer-feedback-message" className="text-xs font-medium text-[#CBD5E1]">
                 {activeCategory.label} <span className="text-[#F87171]">*</span>
               </Label>
               <span
                 className={cn(
-                  'text-[10px] font-medium',
+                  'font-mono text-[10px] font-medium tabular-nums',
                   overWordLimit ? 'text-[#F87171]' : 'text-[#94A3B8]'
                 )}
               >
@@ -201,7 +201,7 @@ export function FooterFeedbackForm() {
               placeholder={activeCategory.placeholder}
               disabled={submitting}
               className={cn(
-                'min-h-[76px] resize-y border-[#26334D] bg-[#0B1120] text-xs text-white placeholder:text-[#64748B]',
+                'min-h-[78px] resize-y rounded-lg border-white/10 bg-[#090E1A] text-xs text-white placeholder:text-[#64748B] focus-visible:ring-[#60A5FA]',
                 overWordLimit && 'border-[#F87171] focus-visible:ring-[#F87171]'
               )}
             />
@@ -219,7 +219,7 @@ export function FooterFeedbackForm() {
           <Button
             type="submit"
             size="sm"
-            className="w-full bg-[#FFFFFF] font-semibold text-[#0B1120] hover:bg-[#E2E8F0]"
+            className="h-9 w-full rounded-full bg-[#FFFFFF] text-xs font-semibold text-[#090E1A] shadow-none hover:bg-[#E2E8F0]"
             disabled={submitting}
           >
             {submitting ? (

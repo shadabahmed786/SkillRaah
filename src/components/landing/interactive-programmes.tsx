@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -75,7 +74,7 @@ export function InteractiveProgrammes({
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {PROGRAMMES.map((prog) => {
           const isActive = selected.code === prog.code;
           return (
@@ -86,58 +85,76 @@ export function InteractiveProgrammes({
               onMouseEnter={() => setSelected(prog)}
               aria-pressed={isActive}
               className={cn(
-                'group flex flex-col justify-between rounded-xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]',
+                'group relative flex h-full min-h-[126px] flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]',
                 isActive
-                  ? 'border-[var(--primary)] bg-[var(--primary-soft)] shadow-sm -translate-y-0.5'
-                  : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)]/50 hover:-translate-y-0.5'
+                  ? 'border-[var(--primary)] bg-[var(--primary-soft)] shadow-[0_6px_20px_-10px_rgba(37,99,235,0.28)] ring-1 ring-[var(--primary)]/20'
+                  : 'border-[var(--border)] bg-[var(--surface)] shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:-translate-y-0.5 hover:border-[var(--primary)]/45 hover:shadow-[0_8px_20px_-12px_rgba(15,23,42,0.12)]'
               )}
             >
               <div className="flex items-center justify-between gap-2">
-                <Badge
-                  variant={isActive ? 'default' : 'secondary'}
-                  className="font-mono text-[11px]"
+                <span
+                  className={cn(
+                    'inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-tight transition-colors duration-150',
+                    isActive
+                      ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                      : 'bg-[var(--surface-subtle)] text-[var(--muted)] group-hover:bg-[var(--primary-soft)] group-hover:text-[var(--primary)]'
+                  )}
                 >
                   {prog.code}
-                </Badge>
-                {isActive && (
-                  <CheckCircle2 className="h-4 w-4 text-[var(--primary)]" />
+                </span>
+                {isActive ? (
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-[var(--primary)]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--muted)] opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--primary)] group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
                 )}
               </div>
-              <p className="mt-3 text-sm font-semibold text-[var(--text)]">
-                {prog.name}
-              </p>
-              <p className="mt-1 text-[11px] text-[var(--muted)]">
-                75% Common &bull; 25% Domain
-              </p>
+
+              <div className="mt-3.5">
+                <p className="text-[13.5px] font-semibold leading-snug text-[var(--text)]">
+                  {prog.name}
+                </p>
+                <p className="mt-1.5 text-[11px] font-medium text-[var(--muted)]">
+                  75% Common &bull; 25% Domain
+                </p>
+              </div>
             </button>
           );
         })}
       </div>
 
-      {/* Selected Programme Preview Bar */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="default" className="font-mono">
+      {/* Selected Programme Preview Dock */}
+      <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border)] border-l-4 border-l-[var(--primary)] bg-[var(--bg)] p-6 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] transition-all duration-200 sm:flex-row sm:items-center sm:p-7">
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center rounded-full bg-[var(--primary)] px-3 py-0.5 font-mono text-xs font-bold text-[var(--on-primary)] shadow-xs">
               {selected.code}
-            </Badge>
-            <h3 className="text-base font-bold text-[var(--text)]">
+            </span>
+            <h3 className="font-heading text-lg font-bold tracking-tight text-[var(--text)]">
               {selected.name}
             </h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-              <Layers className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-3 py-0.5 text-[11.5px] font-semibold text-[var(--accent)]">
+              <Layers className="h-3 w-3 shrink-0" />
               10 Shared Common Core Courses + Domain Core
             </span>
           </div>
-          <p className="max-w-2xl text-sm text-[var(--muted)]">
+          <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
             {selected.focus}
           </p>
         </div>
 
-        <Button asChild className="shrink-0">
+        <Button
+          asChild
+          className="group h-10 shrink-0 rounded-full px-5 text-sm font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.2)] transition-all duration-150 hover:shadow-[0_6px_16px_rgba(37,99,235,0.28)] active:scale-[0.98]"
+        >
           <Link href={isAuthenticated ? '/dashboard/courses' : '/register'}>
             Explore {selected.code}
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
           </Link>
         </Button>
       </div>

@@ -20,8 +20,6 @@ import {
 import { PublicNavbar } from '@/components/layout/public-navbar';
 import { PublicFooter } from '@/components/layout/public-footer';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { SampleQuestionCard } from '@/components/landing/sample-question-card';
 import { FaqAccordion } from '@/components/landing/faq-accordion';
 import { InteractiveProgrammes } from '@/components/landing/interactive-programmes';
@@ -112,77 +110,90 @@ export default async function LandingPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-[#F2F6FF] dark:bg-[var(--bg)] py-16 sm:py-24">
-          <div className="container">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
+        <section className="py-16 sm:py-24 lg:py-28">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
-                <div className="mb-6 inline-flex items-center rounded-full bg-[var(--primary)]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--primary)]">
+                <div className="mb-6 inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--primary)] shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
                   01 / BUILT FOR PAKISTANI COMPUTING STUDENTS
                 </div>
-                <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.5rem]">
+                <h1 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--text)] sm:text-5xl lg:text-[3.5rem]">
                   Your Path to Skills
                   <span className="block text-[var(--primary)]">
                     and Success.
                   </span>
                 </h1>
-                <p className="mt-5 text-base font-bold text-[var(--text)] sm:text-lg">
+                <p className="mt-6 text-base font-semibold tracking-tight text-[var(--text)] sm:text-lg">
                   Learn, practice and prepare with confidence.
                 </p>
-                <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
+                <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
                   A free learning and NSCT preparation platform for students
                   across 10 computing degree programmes in Pakistan.
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Button size="lg" className="rounded-xl px-6 shadow-sm" asChild>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Button
+                    size="lg"
+                    className="group h-12 rounded-full px-6 text-sm font-semibold shadow-[0_2px_6px_rgba(37,99,235,0.22),0_8px_20px_-6px_rgba(37,99,235,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_10px_rgba(37,99,235,0.28),0_12px_24px_-6px_rgba(37,99,235,0.35)] active:translate-y-0 active:scale-[0.98]"
+                    asChild
+                  >
                     <Link href={isAuthenticated ? '/dashboard' : '/register'}>
                       Start Learning Free
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                   </Button>
                   <Button
                     size="lg"
                     variant="outline"
-                    className="rounded-xl bg-[var(--surface)] px-6 shadow-xs"
+                    className="group h-12 rounded-full border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:bg-[var(--surface)] hover:shadow-[0_6px_16px_-8px_rgba(15,23,42,0.12)] active:translate-y-0 active:scale-[0.98]"
                     asChild
                   >
                     <a href="#nsct-prep">
                       Explore NSCT Preparation
-                      <ArrowDown className="h-4 w-4" />
+                      <ArrowDown className="h-4 w-4 transition-transform duration-150 group-hover:translate-y-0.5" />
                     </a>
                   </Button>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--accent)]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border)]/80 pt-6 text-xs font-semibold text-[var(--muted)]">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text)]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Check className="h-2.5 w-2.5 stroke-[3]" />
+                    </span>
                     100% free
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text)]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Check className="h-2.5 w-2.5 stroke-[3]" />
+                    </span>
                     Human-reviewed
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text)]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Check className="h-2.5 w-2.5 stroke-[3]" />
+                    </span>
                     Independent
                   </span>
                 </div>
               </div>
 
-              {/* Right Dark Field Guide Card */}
+              {/* Right Dark Field Guide Showcase Card */}
               <div className="lg:col-span-6">
-                <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] p-6 text-[#E2E8F0] shadow-xl dark:border-[var(--border)] dark:bg-[#131C31]">
+                <div className="rounded-2xl border border-[#1E293B] bg-[#0B1120] p-6 text-[#E2E8F0] shadow-[0_24px_60px_-24px_rgba(15,23,42,0.5)] ring-1 ring-inset ring-white/10 dark:border-[var(--border)] dark:bg-[#111827] sm:p-7">
                   {/* Card Top Bar */}
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em]">
-                    <span className="text-[#60A5FA]">SKILLRAAH / FIELD GUIDE</span>
-                    <span className="font-mono font-medium text-[#94A3B8]">
+                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em]">
+                    <span className="inline-flex items-center gap-2 text-[#60A5FA]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#2DD4BF]" />
+                      SKILLRAAH / FIELD GUIDE
+                    </span>
+                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#94A3B8]">
                       NSCT &middot; 01&mdash;03
                     </span>
                   </div>
 
                   {/* Stepped Pathway Visual */}
                   <div
-                    className="mt-4 overflow-hidden rounded-xl border border-[#1E293B] bg-[#0F172A] px-4 py-6"
+                    className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-[#0F172A] px-4 py-6"
                     style={{
                       backgroundImage:
                         'radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px)',
@@ -299,7 +310,7 @@ export default async function LandingPage() {
                     ].map((step) => (
                       <div
                         key={step.num}
-                        className="rounded-xl border border-[#1E293B] bg-[#131C31] px-3.5 py-3 dark:bg-[#0B1120]/70"
+                        className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition-colors duration-150 hover:border-white/20 hover:bg-white/[0.07]"
                       >
                         <p className="font-mono text-[11px] font-bold text-[#60A5FA]">
                           {step.num}
@@ -312,7 +323,7 @@ export default async function LandingPage() {
                   </div>
 
                   {/* Bottom Metadata Row */}
-                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-medium text-[#94A3B8]">
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-white/10 pt-4 text-[11px] font-medium text-[#94A3B8]">
                     <span>Part A &middot; MCQs</span>
                     <span>Part B &middot; Prompt writing</span>
                     <span>Timed mock exams</span>
@@ -323,14 +334,14 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* Platform Highlights Section */}
-        <section className="border-y border-[var(--border)] bg-[var(--surface)] py-14">
-          <div className="container">
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text)] sm:text-3xl">
+        {/* Platform Highlights Section — Minimal Icon-Tile Cards */}
+        <section className="border-y border-[var(--border)] bg-[var(--surface)] py-20 sm:py-24">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[var(--text)] sm:text-3xl lg:text-[2rem]">
                 Everything you need to prepare.
               </h2>
-              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--primary)]">
                 01 / THE PLATFORM
               </span>
             </div>
@@ -339,16 +350,22 @@ export default async function LandingPage() {
               {PLATFORM_HIGHLIGHTS.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors hover:border-[var(--primary)]/40"
+                  className="group flex h-full items-center gap-3.5 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/55 px-4 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:bg-[var(--surface)] hover:shadow-[0_10px_24px_-14px_rgba(15,23,42,0.14)]"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
+                  <div
+                    className={
+                      item.type === 'text'
+                        ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--on-primary)] shadow-[0_2px_8px_rgba(37,99,235,0.25)]'
+                        : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--primary)] transition-colors duration-200 group-hover:border-transparent group-hover:bg-[var(--primary-soft)]'
+                    }
+                  >
                     {item.type === 'text' ? (
-                      <span className="text-xs font-extrabold">{item.badge}</span>
+                      <span className="font-mono text-xs font-extrabold">{item.badge}</span>
                     ) : (
-                      <item.icon className="h-4 w-4" />
+                      <item.icon className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-105" />
                     )}
                   </div>
-                  <span className="text-sm font-semibold text-[var(--text)]">
+                  <span className="text-sm font-semibold leading-snug text-[var(--text)]">
                     {item.label}
                   </span>
                 </div>
@@ -357,41 +374,96 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* How SkillRaah Works — 3-Step Visual Journey */}
-        <section className="py-16">
-          <div className="container">
+        {/* How SkillRaah Works — Tonal Trio Journey Cards */}
+        <section className="py-20 sm:py-24">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
             <ScrollReveal>
-              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text)] sm:text-3xl">
+                  <h2 className="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[var(--text)] sm:text-3xl lg:text-[2rem]">
                     How SkillRaah works.
                   </h2>
-                  <p className="mt-1.5 text-sm text-[var(--muted)]">
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
                     A focused three-step journey from syllabus fundamentals to exam readiness.
                   </p>
                 </div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--primary)]">
                   02 / HOW IT WORKS
                 </span>
               </div>
 
               <div className="grid gap-5 md:grid-cols-3">
-                {HOW_IT_WORKS_STEPS.map((item) => (
-                  <div
-                    key={item.step}
-                    className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--primary)]/50 hover:shadow-sm"
-                  >
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] font-mono text-sm font-extrabold text-[var(--primary)]">
-                      {item.step}
+                {HOW_IT_WORKS_STEPS.map((item, idx) => {
+                  const isDarkFeatured = idx === 1;
+                  const isAccentTinted = idx === 2;
+                  const progressWidth = idx === 0 ? 'w-1/3' : idx === 1 ? 'w-2/3' : 'w-full';
+
+                  return (
+                    <div
+                      key={item.step}
+                      className={
+                        isDarkFeatured
+                          ? 'flex h-full flex-col justify-between rounded-2xl border border-[#1E293B] bg-[#0B1120] p-7 text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.55)] ring-1 ring-inset ring-white/10 transition-transform duration-200 hover:-translate-y-1 dark:border-[var(--primary)]/40 dark:bg-[#131C31]'
+                          : isAccentTinted
+                          ? 'flex h-full flex-col justify-between rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)] p-7 shadow-[0_4px_16px_-10px_rgba(15,118,110,0.14)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)]/45 hover:shadow-[0_12px_28px_-14px_rgba(15,118,110,0.2)]'
+                          : 'flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--primary)]/40 hover:shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)]'
+                      }
+                    >
+                      <div>
+                        <span
+                          className={
+                            isDarkFeatured
+                              ? 'inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 font-mono text-xs font-bold text-[#60A5FA]'
+                              : isAccentTinted
+                              ? 'inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface)] font-mono text-xs font-bold text-[var(--accent)] shadow-[0_1px_2px_rgba(15,23,42,0.05)]'
+                              : 'inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] font-mono text-xs font-bold text-[var(--primary)]'
+                          }
+                        >
+                          {item.step}
+                        </span>
+                        <h3
+                          className={
+                            isDarkFeatured
+                              ? 'mt-5 font-heading text-lg font-bold tracking-tight text-white'
+                              : 'mt-5 font-heading text-lg font-bold tracking-tight text-[var(--text)]'
+                          }
+                        >
+                          {item.title}
+                        </h3>
+                        <p
+                          className={
+                            isDarkFeatured
+                              ? 'mt-2.5 text-sm leading-relaxed text-[#CBD5E1]'
+                              : 'mt-2.5 text-sm leading-relaxed text-[var(--muted)]'
+                          }
+                        >
+                          {item.desc}
+                        </p>
+                      </div>
+
+                      {/* Subtle step progression bar */}
+                      <div
+                        className={
+                          isDarkFeatured
+                            ? 'mt-7 h-1 w-full overflow-hidden rounded-full bg-white/10'
+                            : isAccentTinted
+                            ? 'mt-7 h-1 w-full overflow-hidden rounded-full bg-[var(--accent)]/15'
+                            : 'mt-7 h-1 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]'
+                        }
+                      >
+                        <div
+                          className={
+                            isDarkFeatured
+                              ? `h-full rounded-full bg-[#60A5FA] ${progressWidth}`
+                              : isAccentTinted
+                              ? `h-full rounded-full bg-[var(--accent)] ${progressWidth}`
+                              : `h-full rounded-full bg-[var(--primary)] ${progressWidth}`
+                          }
+                        />
+                      </div>
                     </div>
-                    <h3 className="mt-4 text-lg font-bold text-[var(--text)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </ScrollReveal>
           </div>
@@ -400,20 +472,20 @@ export default async function LandingPage() {
         {/* Supported 10 Programmes — Interactive Explorer */}
         <section
           id="programmes"
-          className="border-y border-[var(--border)] bg-[var(--surface)] py-16"
+          className="border-y border-[var(--border)] bg-[var(--surface)] py-20 sm:py-24"
         >
-          <div className="container">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
             <ScrollReveal>
-              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text)] sm:text-3xl">
+                  <h2 className="font-heading text-2xl font-extrabold tracking-[-0.025em] text-[var(--text)] sm:text-3xl lg:text-[2rem]">
                     Explore all 10 computing programmes.
                   </h2>
-                  <p className="mt-1.5 text-sm text-[var(--muted)]">
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
                     Hover or select a programme to preview its focus and shared Common Computing Core.
                   </p>
                 </div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--primary)]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--primary)]">
                   03 / PROGRAMMES
                 </span>
               </div>
@@ -424,27 +496,34 @@ export default async function LandingPage() {
         </section>
 
         {/* Dedicated NSCT Preparation Section */}
-        <section id="nsct-prep" className="py-16">
-          <div className="container space-y-12">
+        <section id="nsct-prep" className="py-20 sm:py-24 lg:py-28">
+          <div className="mx-auto max-w-[1200px] space-y-16 px-5 sm:px-6 lg:space-y-20 lg:px-8">
             <ScrollReveal>
-              <div className="mx-auto max-w-3xl text-center">
-                <Badge variant="default" className="mb-3">
+              <div className="mx-auto max-w-2xl text-center">
+                <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--primary)] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                   04 / NSCT Preparation Module
-                </Badge>
-                <h2 className="text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+                </span>
+                <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
                   Prepare for NSCT with confidence.
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+                <p className="mt-3.5 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
                   Two focused preparation tracks &mdash; Part A objective MCQs and Part B
                   scenario-based prompt writing &mdash; built for clarity and mastery.
                 </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <Button asChild>
+                <div className="mt-7 flex flex-wrap justify-center gap-3">
+                  <Button
+                    asChild
+                    className="h-11 rounded-full px-6 text-sm font-semibold shadow-[0_2px_8px_rgba(37,99,235,0.2)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(37,99,235,0.28)] active:translate-y-0 active:scale-[0.98]"
+                  >
                     <Link href={isAuthenticated ? '/dashboard/exams' : '/register'}>
                       Explore NSCT Prep
                     </Link>
                   </Button>
-                  <Button variant="outline" asChild>
+                  <Button
+                    variant="outline"
+                    asChild
+                    className="h-11 rounded-full border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:shadow-[0_6px_16px_-8px_rgba(15,23,42,0.12)] active:translate-y-0 active:scale-[0.98]"
+                  >
                     <Link href={isAuthenticated ? '/dashboard/practice' : '/register'}>
                       Start Practicing
                     </Link>
@@ -454,12 +533,12 @@ export default async function LandingPage() {
             </ScrollReveal>
 
             {/* Part A & 10 Common Core Courses */}
-            <div className="grid items-start gap-10 lg:grid-cols-2">
-              <div>
-                <Badge variant="default" className="mb-3">
+            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <span className="inline-flex items-center rounded-full bg-[var(--primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
                   Part A &mdash; Multiple Choice Questions
-                </Badge>
-                <h3 className="text-2xl font-bold tracking-tight text-[var(--text)]">
+                </span>
+                <h3 className="mt-4 font-heading text-2xl font-bold leading-snug tracking-[-0.02em] text-[var(--text)]">
                   75% Common Computing Core + 25% Domain Core
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
@@ -467,7 +546,26 @@ export default async function LandingPage() {
                   four options, one verified correct answer, explanations, and
                   zero negative marking.
                 </p>
-                <ul className="mt-5 space-y-2.5 text-sm text-[var(--text)]">
+
+                {/* Metrics Split Card */}
+                <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.08)]">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1.5 text-[var(--primary)]">
+                      <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
+                      75% Common Core
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
+                      <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                      25% Domain Core
+                    </span>
+                  </div>
+                  <div className="mt-2.5 flex h-2 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                    <div className="h-full w-3/4 bg-[var(--primary)]" />
+                    <div className="h-full w-1/4 bg-[var(--accent)]" />
+                  </div>
+                </div>
+
+                <ul className="mt-6 space-y-3 text-sm text-[var(--text)]">
                   {[
                     '10 shared Common Computing Core courses (10% weight each)',
                     'Programme-specific Domain Core course support',
@@ -476,39 +574,41 @@ export default async function LandingPage() {
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" />
-                      <span>{item}</span>
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <Layers className="h-5 w-5 text-[var(--primary)]" />
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_10px_30px_-16px_rgba(15,23,42,0.1)] sm:p-7 lg:col-span-7">
+                <div className="flex items-center gap-3 border-b border-[var(--border)] pb-4">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]">
+                    <Layers className="h-[18px] w-[18px]" />
+                  </div>
+                  <h4 className="font-heading text-base font-bold tracking-tight text-[var(--text)]">
                     The 10 Common Computing Core Courses
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="grid gap-2.5 sm:grid-cols-2">
+                  </h4>
+                </div>
+                <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {COMMON_CORE_COURSES.map((course, idx) => (
                     <div
                       key={course}
-                      className="flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm font-medium text-[var(--text)]"
+                      className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 px-3.5 py-2.5 text-sm font-medium text-[var(--text)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:bg-[var(--surface)] hover:shadow-[0_4px_12px_-6px_rgba(15,23,42,0.1)]"
                     >
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--primary-soft)] text-xs font-bold text-[var(--primary)]">
-                        {idx + 1}
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-[11px] font-bold tabular-nums text-[var(--primary)] transition-colors duration-150 group-hover:border-transparent group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span className="truncate">{course}</span>
                     </div>
                   ))}
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
 
             {/* Interactive Sample Question */}
-            <div id="sample-question" className="space-y-4 pt-4">
+            <div id="sample-question" className="space-y-6 pt-2">
               <div className="text-center">
-                <h3 className="text-xl font-bold text-[var(--text)]">
+                <h3 className="font-heading text-2xl font-bold tracking-[-0.02em] text-[var(--text)]">
                   Try a Sample NSCT Question
                 </h3>
               </div>
@@ -516,45 +616,59 @@ export default async function LandingPage() {
             </div>
 
             {/* Part B Prompt Writing */}
-            <div className="grid items-start gap-10 pt-4 lg:grid-cols-2">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <Award className="h-5 w-5 text-[var(--accent)]" />
-                    Official 5-Criterion Part B Rubric (100 Marks)
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="overflow-hidden rounded-lg border border-[var(--border)]">
-                    <table className="w-full text-left text-sm">
-                      <thead className="bg-[var(--surface-subtle)] text-xs uppercase text-[var(--muted)]">
-                        <tr>
-                          <th className="px-4 py-2.5">Criterion</th>
-                          <th className="px-4 py-2.5 text-right">Weight</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[var(--border)]">
-                        {OFFICIAL_PART_B_RUBRIC.map((c) => (
-                          <tr key={c.key}>
-                            <td className="px-4 py-3 font-medium text-[var(--text)]">
-                              {c.title}
-                            </td>
-                            <td className="px-4 py-3 text-right font-bold text-[var(--primary)]">
-                              {c.weight}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+            <div className="grid items-start gap-10 pt-2 lg:grid-cols-12 lg:gap-12">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_10px_30px_-16px_rgba(15,23,42,0.1)] sm:p-7 lg:col-span-6">
+                <div className="flex items-center gap-3 pb-4">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <Award className="h-[18px] w-[18px]" />
                   </div>
-                </CardContent>
-              </Card>
+                  <h4 className="font-heading text-base font-bold tracking-tight text-[var(--text)]">
+                    Official 5-Criterion Part B Rubric (100 Marks)
+                  </h4>
+                </div>
 
-              <div>
-                <Badge variant="accent" className="mb-3">
+                <div className="overflow-hidden rounded-xl border border-[var(--border)]">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-[var(--surface-subtle)]/75 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+                      <tr>
+                        <th className="px-4 py-3">Criterion</th>
+                        <th className="px-4 py-3 text-right">Weight</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border)] bg-[var(--surface)]">
+                      {OFFICIAL_PART_B_RUBRIC.map((c) => (
+                        <tr
+                          key={c.key}
+                          className="transition-colors hover:bg-[var(--bg)]/65"
+                        >
+                          <td className="px-4 py-3.5 font-medium text-[var(--text)]">
+                            {c.title}
+                          </td>
+                          <td className="px-4 py-3.5 text-right">
+                            <div className="inline-flex items-center justify-end gap-2.5">
+                              <span className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-[var(--surface-subtle)] sm:inline-block">
+                                <span
+                                  className="block h-full rounded-full bg-[var(--primary)]"
+                                  style={{ width: `${Math.min(100, c.weight * 3)}%` }}
+                                />
+                              </span>
+                              <span className="font-mono font-bold tabular-nums text-[var(--primary)]">
+                                {c.weight}
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
                   Part B &mdash; Prompt Writing
-                </Badge>
-                <h3 className="text-2xl font-bold tracking-tight text-[var(--text)]">
+                </span>
+                <h3 className="mt-4 font-heading text-2xl font-bold leading-snug tracking-[-0.02em] text-[var(--text)]">
                   Scenario-Based Writing &amp; Human Rubric Review
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
@@ -563,22 +677,27 @@ export default async function LandingPage() {
                   self-assessment, and manual evaluation by authorized human
                   reviewers.
                 </p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                    <FilePenLine className="h-5 w-5 text-[var(--primary)]" />
-                    <h4 className="mt-2 text-sm font-semibold text-[var(--text)]">
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:shadow-[0_10px_24px_-12px_rgba(15,23,42,0.14)]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] transition-colors duration-200 group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
+                      <FilePenLine className="h-[18px] w-[18px]" />
+                    </div>
+                    <h4 className="mt-4 text-sm font-bold text-[var(--text)]">
                       Focused Workspace
                     </h4>
-                    <p className="mt-1 text-xs text-[var(--muted)]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
                       Word counter, 7-step non-AI checklist, and PDF export.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                    <ShieldCheck className="h-5 w-5 text-[var(--accent)]" />
-                    <h4 className="mt-2 text-sm font-semibold text-[var(--text)]">
+                  <div className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/45 hover:shadow-[0_10px_24px_-12px_rgba(15,23,42,0.14)]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-white">
+                      <ShieldCheck className="h-[18px] w-[18px]" />
+                    </div>
+                    <h4 className="mt-4 text-sm font-bold text-[var(--text)]">
                       Manual Evaluators
                     </h4>
-                    <p className="mt-1 text-xs text-[var(--muted)]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
                       Criterion-wise marks and bands from human reviewers.
                     </p>
                   </div>
@@ -591,102 +710,124 @@ export default async function LandingPage() {
         {/* Learning Resources & About SkillRaah */}
         <section
           id="resources"
-          className="border-t border-[var(--border)] bg-[var(--surface)] py-16"
+          className="border-t border-[var(--border)] bg-[var(--surface)] py-20 sm:py-24"
         >
-          <div className="container space-y-12">
-            <div className="grid gap-6 md:grid-cols-3">
-              <Card>
-                <CardHeader>
-                  <BookOpen className="h-6 w-6 text-[var(--primary)]" />
-                  <CardTitle className="mt-2">Learning Resources</CardTitle>
-                </CardHeader>
-                <CardContent className="text-sm text-[var(--muted)]">
+          <div className="mx-auto max-w-[1200px] space-y-12 px-5 sm:px-6 lg:px-8">
+            <div className="grid gap-5 md:grid-cols-3">
+              <div className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg)]/55 p-7 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.07)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--primary)]/40 hover:bg-[var(--surface)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.14)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] transition-colors duration-200 group-hover:bg-[var(--primary)] group-hover:text-[var(--on-primary)]">
+                  <BookOpen className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-bold tracking-tight text-[var(--text)]">
+                  Learning Resources
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
                   Structured syllabus hierarchy with study notes, downloadable
                   PDFs, textbook references, and 4-state topic progress tracking.
-                </CardContent>
-              </Card>
+                </p>
+              </div>
 
-              <Card>
-                <CardHeader>
-                  <Timer className="h-6 w-6 text-[var(--accent)]" />
-                  <CardTitle className="mt-2">Timed Mock Examinations</CardTitle>
-                </CardHeader>
-                <CardContent className="text-sm text-[var(--muted)]">
+              <div className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg)]/55 p-7 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.07)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)]/45 hover:bg-[var(--surface)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.14)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-white">
+                  <Timer className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-bold tracking-tight text-[var(--text)]">
+                  Timed Mock Examinations
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
                   Full-screen exam runner with server-synchronized countdown
                   timers, question navigation palette, and secure server-side scoring.
-                </CardContent>
-              </Card>
+                </p>
+              </div>
 
-              <Card>
-                <CardHeader>
-                  <BarChart3 className="h-6 w-6 text-[var(--success)]" />
-                  <CardTitle className="mt-2">Student Progress Tracking</CardTitle>
-                </CardHeader>
-                <CardContent className="text-sm text-[var(--muted)]">
+              <div className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg)]/55 p-7 shadow-[0_4px_16px_-10px_rgba(15,23,42,0.07)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--success)]/45 hover:bg-[var(--surface)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.14)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--success-soft)] text-[var(--success)] transition-colors duration-200 group-hover:bg-[var(--success)] group-hover:text-white">
+                  <BarChart3 className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-bold tracking-tight text-[var(--text)]">
+                  Student Progress Tracking
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
                   Course-wise accuracy, Bloom&apos;s cognitive breakdown, study
                   streaks, and automatic incorrect-answer revision queues.
-                </CardContent>
-              </Card>
+                </p>
+              </div>
             </div>
 
-            <Card id="about" className="p-6 sm:p-8">
-              <div className="mx-auto max-w-3xl text-center">
-                <Badge variant="secondary" className="mb-3">
+            {/* Editorial Highlight Card */}
+            <div
+              id="about"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-8 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] sm:p-12"
+            >
+              <div className="mx-auto max-w-2xl text-center">
+                <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-[var(--primary)]" />
+                <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs font-semibold text-[var(--muted)]">
                   About SkillRaah
-                </Badge>
-                <h2 className="text-2xl font-bold text-[var(--text)]">
+                </span>
+                <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-[-0.025em] text-[var(--text)] sm:text-3xl">
                   Why &ldquo;SkillRaah&rdquo;?
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-                  SkillRaah combines <strong>Skill</strong> with{' '}
-                  <strong>Raah (راہ)</strong>, meaning path or journey. It
+                <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+                  SkillRaah combines <strong className="font-semibold text-[var(--text)]">Skill</strong> with{' '}
+                  <strong className="font-semibold text-[var(--text)]">Raah (راہ)</strong>, meaning path or journey. It
                   represents every student&apos;s structured journey toward
                   building academic foundations, practicing rigorously, and
                   proving real-world competence&mdash;completely free of cost,
                   advertisements, or AI shortcuts.
                 </p>
               </div>
-            </Card>
+            </div>
           </div>
         </section>
 
         {/* FAQ */}
         <section
           id="faq"
-          className="border-t border-[var(--border)] bg-[var(--surface)] py-16"
+          className="border-t border-[var(--border)] bg-[var(--bg)] py-20 sm:py-24"
         >
-          <div className="container">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl">
-              <h2 className="text-center text-3xl font-bold tracking-tight text-[var(--text)]">
-                Frequently Asked Questions
-              </h2>
-              <p className="mt-2 text-center text-sm text-[var(--muted)]">
-                Click any question below to expand the answer.
-              </p>
+              <div className="text-center">
+                <h2 className="font-heading text-3xl font-extrabold tracking-[-0.025em] text-[var(--text)] sm:text-4xl">
+                  Frequently Asked Questions
+                </h2>
+                <p className="mt-2.5 text-sm text-[var(--muted)] sm:text-[15px]">
+                  Click any question below to expand the answer.
+                </p>
+              </div>
               <FaqAccordion items={FAQS} />
             </div>
           </div>
         </section>
 
-        {/* Closing Section */}
-        <section className="border-t border-[#1E293B] bg-[#0F172A] py-12 text-white">
-          <div className="container flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
-            <div>
-              <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
-                Your journey starts here.
-              </h2>
-              <p className="mt-1.5 text-sm text-[#CBD5E1] sm:text-base">
-                Build your knowledge, strengthen your skills and move forward with
-                confidence.
-              </p>
-            </div>
-            <Link
-              href={isAuthenticated ? '/dashboard' : '/register'}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#FFFFFF] px-6 py-3 text-sm font-bold text-[#0B1120] shadow-sm transition-colors hover:bg-[#E2E8F0]"
+        {/* Contained Premium Closing CTA Card */}
+        <section className="bg-[var(--bg)] pb-20 pt-4 sm:pb-24">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+            <div
+              className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-[#1E293B] bg-[#0B1120] px-6 py-12 text-center text-white shadow-[0_24px_60px_-24px_rgba(15,23,42,0.5)] ring-1 ring-inset ring-white/10 sm:flex-row sm:px-10 sm:py-14 sm:text-left lg:px-14"
+              style={{
+                backgroundImage:
+                  'radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px)',
+                backgroundSize: '20px 20px',
+              }}
             >
-              {isAuthenticated ? 'Open Dashboard' : 'Create Your Free Account'}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+              <div className="max-w-xl">
+                <h2 className="font-heading text-2xl font-extrabold tracking-[-0.025em] text-white sm:text-3xl">
+                  Your journey starts here.
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                  Build your knowledge, strengthen your skills and move forward with
+                  confidence.
+                </p>
+              </div>
+              <Link
+                href={isAuthenticated ? '/dashboard' : '/register'}
+                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#FFFFFF] px-7 text-sm font-semibold text-[#0B1120] shadow-[0_4px_16px_rgba(0,0,0,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F1F5F9] active:translate-y-0 active:scale-[0.98]"
+              >
+                {isAuthenticated ? 'Open Dashboard' : 'Create Your Free Account'}
+                <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

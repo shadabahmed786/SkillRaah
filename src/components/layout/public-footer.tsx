@@ -5,30 +5,32 @@ import { BackToTopButton } from '@/components/layout/back-to-top';
 
 export function PublicFooter() {
   return (
-    <footer className="border-t border-[#1E293B] bg-[#0B1120] text-[#94A3B8]">
-      <div className="container py-12">
-        <div className="grid gap-8 lg:grid-cols-12">
+    <footer className="border-t border-white/10 bg-[#090E1A] text-[#94A3B8]">
+      <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <SkillRaahLogo inverted subtitle="Your Path to Skills and Success." />
-            <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#CBD5E1]">
               SkillRaah is a free learning and competency preparation platform
               helping students build knowledge, practice effectively and prepare
               for skill-based assessments.
             </p>
-            <p className="mt-4 rounded-xl border border-[#26334D] bg-[#131C31] p-3.5 text-xs leading-relaxed text-[#94A3B8]">
-              <strong className="text-white">Independent Platform Notice:</strong>{' '}
+            <p className="mt-5 rounded-xl border border-white/10 bg-[#111827]/85 p-4 text-xs leading-relaxed text-[#94A3B8] ring-1 ring-inset ring-white/[0.05]">
+              <strong className="font-semibold text-white">
+                Independent Platform Notice:
+              </strong>{' '}
               SkillRaah is an independent, 100% free student learning platform
               and is not affiliated with, sponsored by, or endorsed by the Higher
               Education Commission (HEC) of Pakistan. Zero AI, zero ads, zero paywalls.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-8 lg:col-span-4">
             <div>
-              <h4 className="text-sm font-semibold text-white">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
                 NSCT Preparation
               </h4>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <Link href="/register" className="transition-colors hover:text-white">
                     Part A &mdash; MCQ Practice
@@ -58,8 +60,10 @@ export function PublicFooter() {
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold text-white">SkillRaah</h4>
-              <ul className="mt-3 space-y-2 text-sm">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
+                SkillRaah
+              </h4>
+              <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a href="#about" className="transition-colors hover:text-white">
                     About SkillRaah
@@ -104,7 +108,7 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#1E293B] pt-6 text-xs text-[#94A3B8] sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-xs text-[#94A3B8] sm:flex-row">
           <p>&copy; {new Date().getFullYear()} SkillRaah. All rights reserved.</p>
           <p>Learn. Practice. Prove Your Skills. &bull; Free Forever &bull; No Ads &bull; No AI</p>
         </div>
